@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>X-Men Mutant Network</title>
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="site">
+    <!-- Fondo Malla Estilo Cerebro / Neón -->
+    <div class="bg-glow">
+      <div class="bg-glow__sphere bg-glow__sphere--1"></div>
+      <div class="bg-glow__sphere bg-glow__sphere--2"></div>
+    </div>
+
+    <!-- Header / Barra Superior -->
+    <header class="header">
+      <div class="header__container">
+        <div class="header__logo-wrapper" id="nav-logo-home">
+          <svg
+            class="header__logo-icon"
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="10"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <path
+              d="M6 6l12 12M18 6L6 18"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="header__logo-text">MUTANT.NEXUS</span>
+        </div>
+        <nav class="nav">
+          <button class="btn btn--glass top__button" id="open-add-card-btn">
+            + Registrar Mutante
+          </button>
+          <button class="btn btn--glass" id="btn-return" style="display: none">
+            ← Volver al Feed
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- SECCIÓN FEED PRINCIPAL -->
+      <div id="view-feed-section" class="view-wrapper">
+        <section class="user-info profile-header">
+          <div class="profile-header__avatar-container">
+            <img
+              src="img/Charles_Xavier.webp"
+              alt="Profesor X"
+              class="profile-header__avatar"
+            />
+            <div class="profile-header__avatar-glow"></div>
+          </div>
+          <div class="profile-header__info">
+            <div class="profile-header__row">
+              <h1 class="profile-header__username" id="user-profile-name">
+                profesor_x
+              </h1>
+              <button class="btn btn--glass" id="open-edit-user-btn">
+                Editar Perfil
+              </button>
+            </div>
+            <div class="profile-header__stats">
+              <span><strong>9</strong> expedientes</span>
+              <span><strong>1,240</strong> mutantes</span>
+              <span><strong>5</strong> escuadrones</span>
+            </div>
+            <div class="profile-header__bio">
+              <h2 class="profile-header__full-name" id="user-profile-bio-title">
+                Charles Xavier
+              </h2>
+              <p class="profile-header__text" id="user-profile-description">
+                🧠 Fundador de la Escuela Xavier para Jóvenes Superdotados.<br />📍
+                Westchester, Nueva York.<br />Proyecto de Ingeniería en TICS de
+                8vo Cuatrimestre.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Historias Destacadas (Sectores / Misiones) -->
+        <section class="stories-section">
+          <div
+            class="story-item"
+            data-story-title="Cerebro"
+            data-story-text="Rastreo de firmas genéticas mutantes activado a nivel global."
+          >
+            <div class="story-item__ring">
+              <div class="story-item__inner">🧠</div>
+            </div>
+            <span class="story-item__title">Cerebro</span>
+          </div>
+          <div
+            class="story-item"
+            data-story-title="Danger Room"
+            data-story-text="Simulaciones de combate holográfico actualizadas a Nivel 5."
+          >
+            <div class="story-item__ring">
+              <div class="story-item__inner">⚔️</div>
+            </div>
+            <span class="story-item__title">Danger Room</span>
+          </div>
+          <div
+            class="story-item"
+            data-story-title="Blackbird"
+            data-story-text="Nave de transporte sigiloso lista en el hangar subterráneo."
+          >
+            <div class="story-item__ring">
+              <div class="story-item__inner">✈️</div>
+            </div>
+            <span class="story-item__title">Blackbird</span>
+          </div>
+          <div
+            class="story-item"
+            data-story-title="Genosha"
+            data-story-text="Canales diplomáticos e intercambio de datos mutantes abiertos."
+          >
+            <div class="story-item__ring">
+              <div class="story-item__inner">🛡️</div>
+            </div>
+            <span class="story-item__title">Genosha</span>
+          </div>
+        </section>
+
+        <div class="feed-tabs">
+          <span class="feed-tabs__tab feed-tabs__tab--active"
+            >REGISTRO DE MUTANTES</span
+          >
+        </div>
+
+        <!-- Contenedor del Grid (Estructura de clase idéntica a la proyección) -->
+        <section
+          class="card-container grid-container"
+          id="cards-target-grid"
+        ></section>
+      </div>
+
+      <!-- VISTA DETALLE DEL POST -->
+      <div id="view-post-section" class="view-wrapper view-wrapper--hidden">
+        <article class="instagram-post">
+          <div class="instagram-post__header">
+            <img
+              src="img/Charles_Xavier.webp"
+              alt="User Avatar"
+              class="instagram-post__user-avatar"
+            />
+            <span class="instagram-post__username">profesor_x</span>
+          </div>
+
+          <div class="instagram-post__image-container">
+            <img
+              src=""
+              alt="Mutant Detail"
+              class="instagram-post__main-img"
+              id="detail-post-img"
+            />
+          </div>
+
+          <div class="instagram-post__interactions">
+            <button class="interaction-btn" id="action-heart-btn">
+              <svg
+                class="interaction-btn__icon"
+                id="heart-svg"
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+              >
+                <path
+                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                />
+              </svg>
+            </button>
+            <span class="instagram-post__likes-count"
+              >Respaldo de información activo</span
+            >
+          </div>
+
+          <div class="instagram-post__content">
+            <p class="instagram-post__caption">
+              <strong class="instagram-post__username" id="detail-post-title"
+                >Mutante</strong
+              >
+              <span id="detail-post-desc" contenteditable="true"></span>
+            </p>
+            <small class="instagram-post__editable-hint"
+              >✎ Haz clic en el expediente para modificar el reporte.</small
+            >
+          </div>
+
+          <!-- Comentarios del Expediente -->
+          <div class="instagram-post__comments-section">
+            <div class="comments-list" id="comments-box"></div>
+            <form class="comments-form" id="comment-submit-form">
+              <input
+                type="text"
+                class="comments-form__input"
+                id="comment-input"
+                placeholder="Añadir nota de campo..."
+                required
+                autocomplete="off"
+              />
+              <button type="submit" class="comments-form__btn">Publicar</button>
+            </form>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <!-- POPUP 1: EDIT USER (Estructura de clase del proyector) -->
+    <div class="popup" id="popup-user">
+      <div class="popup__container">
+        <div class="popup__title">Editar Perfil del Director</div>
+        <button class="popup__close" id="close-user-popup">✕</button>
+        <div class="popup__content">
+          <form action="" class="form" id="form-user-edit">
+            <label for="name">Nombre</label>
+            <input
+              type="text"
+              class="form_name"
+              name="name"
+              id="form_user_name_input"
+              placeholder="Charles Xavier"
+            />
+
+            <label for="description">Rango / Bio</label>
+            <input
+              type="text"
+              class="form_descritpion"
+              name="description"
+              id="description"
+              placeholder="Fundador de los X-Men"
+            />
+
+            <button id="form_button-user" class="form_button" type="submit">
+              Guardar
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- POPUP 2: ADD CARD (Estructura de clase del proyector) -->
+    <div class="popup" id="popup-card">
+      <div class="popup__container">
+        <div class="popup__title">Registrar Nuevo Mutante</div>
+        <button class="popup__close" id="close-card-popup">✕</button>
+        <div class="popup__content">
+          <form action="" class="form" id="form-card-add">
+            <label for="name">Nombre del Mutante</label>
+            <input
+              type="text"
+              class="form_name"
+              id="card-title-input"
+              required
+              placeholder="Ej. Gambit"
+            />
+
+            <label for="link">Enlace de Imagen</label>
+            <input
+              type="url"
+              class="form_descritpion"
+              id="card-link-input"
+              required
+              placeholder="https:// ... .jpg"
+            />
+
+            <label for="description">Habilidad / Expediente</label>
+            <input
+              type="text"
+              class="form_descritpion"
+              id="card-desc-input"
+              required
+              placeholder="Ej. Manipulación cinética"
+            />
+
+            <button id="form_button-player" class="form_button" type="submit">
+              Guardar Ficha
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- POPUP DE HISTORIAS -->
+    <div class="popup" id="story-popup">
+      <div class="popup__container">
+        <div class="popup__title" id="popup-story-title">Misión</div>
+        <button class="popup__close" id="close-story-popup">✕</button>
+        <div class="popup__content">
+          <p id="popup-story-text"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Oficial -->
+    <footer class="footer">
+      <div class="footer__container">
+        <p class="footer__text">
+          © 2026 X-Men Mutant Database - Sistema de Control
+        </p>
+        <div class="footer__student-info">
+          <span class="footer__meta"
+            >Alumno:
+            <strong class="footer__highlight"
+              >DIEGO ABRAHAM HERNANDEZ DIAZ</strong
+            ></span
+          >
+          <span class="footer__meta"
+            >Carrera: <strong class="footer__highlight">TICS</strong></span
+          >
+          <span class="footer__meta"
+            >Cuatrimestre:
+            <strong class="footer__highlight">8VO CUATRIMESTRE</strong></span
+          >
+        </div>
+      </div>
+    </footer>
+
+    <!-- Template de Tarjetas -->
+    <template id="card-template">
+      <div class="grid-card">
+        <div class="grid-card__wrapper">
+          <img src="" alt="" class="grid-card__image" />
+          <div class="grid-card__overlay">
+            <span class="grid-card__overlay-text">Ver Expediente</span>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
