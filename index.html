@@ -42,9 +42,6 @@
           <span class="header__logo-text">MUTANT.NEXUS</span>
         </div>
         <nav class="nav">
-          <button class="btn btn--glass top__button" id="open-add-card-btn">
-            + Registrar Mutante
-          </button>
           <button class="btn btn--glass" id="btn-return" style="display: none">
             ← Volver al Feed
           </button>
@@ -218,6 +215,26 @@
         </article>
       </div>
     </main>
+
+    <!-- BOTÓN FLOTANTE PARA REGISTRAR MUTANTE -->
+    <button
+      class="btn-floating"
+      id="open-add-card-btn"
+      aria-label="Registrar Mutante"
+    >
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+      >
+        <line x1="12" y1="5" x2="12" y2="19" />
+        <line x1="5" y1="12" x2="19" y2="12" />
+      </svg>
+    </button>
 
     <!-- POPUP 1: EDIT USER (Estructura de clase del proyector) -->
     <div class="popup" id="popup-user">

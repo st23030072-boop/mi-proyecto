@@ -115,13 +115,25 @@ function renderCards() {
             `;
     }
 
-    // Inserción de Botón Eliminar (No Funcional)
+    // Botón Eliminar (FUNCIONAL)
     const btnDelete = document.createElement("button");
     btnDelete.className = "card-action-btn card-action-btn--delete";
     btnDelete.innerHTML = "✖";
     btnDelete.title = "Eliminar carta";
     btnDelete.addEventListener("click", (e) => {
       e.stopPropagation(); // Evita que se abra el detalle
+      // Eliminar del arreglo data
+      data.splice(index, 1);
+      // Re-renderizar
+      renderCards();
+      // Si el post eliminado era el que se estaba viendo, volver al feed
+      if (postActual === index) {
+        returnToFeed();
+        postActual = null;
+      } else if (postActual !== null && postActual > index) {
+        // Ajustar índice si se eliminó uno anterior
+        postActual = postActual - 1;
+      }
     });
     cardElement.appendChild(btnDelete);
 
@@ -273,6 +285,7 @@ const btnEditUser = document.querySelector("#open-edit-user-btn");
 if (btnEditUser)
   btnEditUser.addEventListener("click", () => openPopup(popupUser));
 
+// El botón flotante ahora usa el mismo ID
 const btnAddCard = document.querySelector("#open-add-card-btn");
 if (btnAddCard)
   btnAddCard.addEventListener("click", () => openPopup(popupCard));

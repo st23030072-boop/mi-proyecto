@@ -94,6 +94,38 @@ body {
   box-shadow: 0 0 12px rgba(255, 204, 0, 0.3);
 }
 
+/* BOTÓN FLOTANTE ESTILO X-MEN */
+.btn-floating {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--yellow-xmen), #ff8c00);
+  border: none;
+  color: #0b0f1a;
+  box-shadow: 0 6px 24px rgba(255, 204, 0, 0.45);
+  cursor: pointer;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.btn-floating:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 32px rgba(255, 204, 0, 0.7);
+}
+
+.btn-floating svg {
+  stroke: #0b0f1a;
+  stroke-width: 2.8;
+}
+
 /* Header */
 .header {
   position: sticky;
@@ -327,29 +359,33 @@ body {
   padding: 0 10px;
 }
 
-/* Botón No Funcional de Eliminar */
+/* Botón Eliminar (funcional) */
 .card-action-btn--delete {
   position: absolute;
   top: 8px;
   right: 8px;
-  background: rgba(6, 9, 19, 0.7);
-  border: 1px solid var(--border-glass);
-  color: var(--text-white);
-  width: 28px;
-  height: 28px;
+  background: rgba(6, 9, 19, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ff4d6d;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 700;
   cursor: pointer;
   z-index: 10;
   transition: all 0.2s ease;
+  backdrop-filter: blur(4px);
 }
 
 .card-action-btn--delete:hover {
   background: #ff2d55;
+  color: #fff;
   border-color: #ff2d55;
+  transform: scale(1.1);
 }
 
 /* Detalle de Expediente */
@@ -561,37 +597,48 @@ body {
   cursor: pointer;
 }
 
-/* Footer */
+/* Footer - completamente responsivo */
 .footer {
-  background: rgba(6, 9, 19, 0.9);
+  background: rgba(6, 9, 19, 0.92);
   border-top: 1px solid var(--border-glass);
   margin-top: 60px;
-  padding: 25px 20px;
+  padding: 28px 20px;
+  width: 100%;
 }
+
 .footer__container {
   max-width: 935px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  text-align: center;
 }
+
 .footer__text {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
+  letter-spacing: 0.3px;
 }
+
 .footer__student-info {
   display: flex;
-  gap: 18px;
   flex-wrap: wrap;
   justify-content: center;
+  gap: 16px 28px;
+  row-gap: 6px;
 }
+
 .footer__meta {
   font-size: 0.8rem;
   color: var(--text-muted);
+  white-space: nowrap;
 }
+
 .footer__highlight {
   color: #fff;
+  font-weight: 600;
 }
 
 /* MEDIA QUERIES PARA ADAPTABILIDAD TOTAL */
@@ -603,6 +650,9 @@ body {
   .grid-container {
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 14px;
+  }
+  .footer__student-info {
+    gap: 8px 18px;
   }
 }
 
@@ -616,6 +666,24 @@ body {
     gap: 16px;
     font-size: 0.8rem;
   }
+  .btn-floating {
+    width: 56px;
+    height: 56px;
+    bottom: 20px;
+    right: 20px;
+  }
+  .btn-floating svg {
+    width: 24px;
+    height: 24px;
+  }
+  .footer__student-info {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .footer__meta {
+    white-space: normal;
+  }
 }
 
 @media (max-width: 480px) {
@@ -628,14 +696,25 @@ body {
     width: 100%;
     justify-content: space-between;
   }
-  .footer__student-info {
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-  }
   #cards-target-grid,
   .grid-container {
     grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .btn-floating {
+    width: 52px;
+    height: 52px;
+    bottom: 16px;
+    right: 16px;
+  }
+  .btn-floating svg {
+    width: 22px;
+    height: 22px;
+  }
+  .footer {
+    padding: 20px 12px;
+  }
+  .footer__container {
     gap: 8px;
   }
 }
