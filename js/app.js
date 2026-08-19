@@ -102,7 +102,6 @@ function renderCards() {
         cardImg.alt = item.title;
       }
     } else {
-      // Estructura alternativa en JS si no existe la etiqueta <template> en HTML
       cardElement = document.createElement("article");
       cardElement.className = "grid-card";
       cardElement.innerHTML = `
@@ -115,25 +114,39 @@ function renderCards() {
             `;
     }
 
-    // Botón Eliminar (FUNCIONAL)
+    // Botón Eliminar FUNCIONAL
     const btnDelete = document.createElement("button");
     btnDelete.className = "card-action-btn card-action-btn--delete";
     btnDelete.innerHTML = "✖";
     btnDelete.title = "Eliminar carta";
     btnDelete.addEventListener("click", (e) => {
       e.stopPropagation(); // Evita que se abra el detalle
+
+      // Guardar referencia al índice actual
+      const currentIndex = index;
+
       // Eliminar del arreglo data
-      data.splice(index, 1);
+      data.splice(currentIndex, 1);
+
+      // Limpiar almacenamiento relacionado con este índice
+      delete comentariosStorage[currentIndex];
+      delete likesStorage[currentIndex];
+      delete dislikesStorage[currentIndex];
+
+      // Si el post que se está viendo es el que se eliminó o uno posterior
+      if (postActual !== null) {
+        if (postActual === currentIndex) {
+          // El post actual fue eliminado, volver al feed
+          returnToFeed();
+          postActual = null;
+        } else if (postActual > currentIndex) {
+          // Ajustar el índice si se eliminó uno anterior
+          postActual = postActual - 1;
+        }
+      }
+
       // Re-renderizar
       renderCards();
-      // Si el post eliminado era el que se estaba viendo, volver al feed
-      if (postActual === index) {
-        returnToFeed();
-        postActual = null;
-      } else if (postActual !== null && postActual > index) {
-        // Ajustar índice si se eliminó uno anterior
-        postActual = postActual - 1;
-      }
     });
     cardElement.appendChild(btnDelete);
 
@@ -242,7 +255,7 @@ if (btnHeart) {
   btnHeart.addEventListener("click", () => {
     if (postActual === null) return;
     likesStorage[postActual] = !likesStorage[postActual];
-    if (likesStorage[postActual]) dislikesStorage[postActual] = false; // Alternar estado
+    if (likesStorage[postActual]) dislikesStorage[postActual] = false;
     updateReactionState(postActual);
   });
 }
@@ -253,12 +266,12 @@ if (btnDislike) {
   btnDislike.addEventListener("click", () => {
     if (postActual === null) return;
     dislikesStorage[postActual] = !dislikesStorage[postActual];
-    if (dislikesStorage[postActual]) likesStorage[postActual] = false; // Alternar estado
+    if (dislikesStorage[postActual]) likesStorage[postActual] = false;
     updateReactionState(postActual);
   });
 }
 
-// Botón Cambiar Usuario (Proporciona un selector simple o prompt)
+// Botón Cambiar Usuario
 const btnSwitchUser = document.querySelector("#btn-switch-user");
 if (btnSwitchUser) {
   btnSwitchUser.addEventListener("click", () => {
@@ -285,7 +298,6 @@ const btnEditUser = document.querySelector("#open-edit-user-btn");
 if (btnEditUser)
   btnEditUser.addEventListener("click", () => openPopup(popupUser));
 
-// El botón flotante ahora usa el mismo ID
 const btnAddCard = document.querySelector("#open-add-card-btn");
 if (btnAddCard)
   btnAddCard.addEventListener("click", () => openPopup(popupCard));
@@ -355,6 +367,20 @@ const logoHome =
   document.querySelector("#nav-logo-home") ||
   document.querySelector(".header__logo-wrapper");
 if (logoHome) logoHome.addEventListener("click", returnToFeed);
+
+// Historias Destacadas
+const storyItems = document.querySelectorAll(".story-item");
+storyItems.forEach((item) => {
+  item.addEventListener("click", () => {
+    const title = item.getAttribute("data-story-title") || "Misión";
+    const text = item.getAttribute("data-story-text") || "Sin información";
+    const popupTitle = document.querySelector("#popup-story-title");
+    const popupText = document.querySelector("#popup-story-text");
+    if (popupTitle) popupTitle.textContent = title;
+    if (popupText) popupText.textContent = text;
+    openPopup(popupStory);
+  });
+});
 
 // Evento de inicio
 document.addEventListener("DOMContentLoaded", renderCards);
